@@ -28,7 +28,9 @@ END = "<!-- footer:end -->"
 
 APP_STORE_URL = "https://apps.apple.com/app/showup-it-counts/id6761016399"
 PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.showup.showupAndroid"
-INSTAGRAM_URL = "https://instagram.com/showupcounts"
+# Korean pages link the Korean Instagram account, every other language the global one.
+INSTAGRAM_GLOBAL_URL = "https://www.instagram.com/showup.global/"
+INSTAGRAM_KR_URL = "https://www.instagram.com/showup.kr/"
 
 APPLE_SVG = (
     '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 '
@@ -52,7 +54,7 @@ PLAY_SVG = (
     "</svg>"
 )
 
-# Every visible string in the footer, per language.
+# Every visible string in the footer, per language, and the Instagram account it links.
 FOOTER_STRINGS = {
     "en": {
         "desc": "Show up together. Share the Grind.",
@@ -65,6 +67,7 @@ FOOTER_STRINGS = {
         "pricing": "Pricing",
         "help": "Help Center",
         "contact": "Contact",
+        "instagram": INSTAGRAM_GLOBAL_URL,
         "copyright": "&copy; 2026 Showup. All rights reserved.",
     },
     "ko": {
@@ -78,6 +81,7 @@ FOOTER_STRINGS = {
         "pricing": "요금제",
         "help": "고객 센터",
         "contact": "문의",
+        "instagram": INSTAGRAM_KR_URL,
         "copyright": "&copy; 2026 Showup. 모든 권리 보유.",
     },
     "de": {
@@ -91,6 +95,7 @@ FOOTER_STRINGS = {
         "pricing": "Preise",
         "help": "Hilfe-Center",
         "contact": "Kontakt",
+        "instagram": INSTAGRAM_GLOBAL_URL,
         "copyright": "&copy; 2026 Showup. Alle Rechte vorbehalten.",
     },
 }
@@ -108,6 +113,7 @@ INDEX_I18N_KEYS = {
     "nav.pricing": "pricing",
     "footer.help": "help",
     "footer.contact": "contact",
+    "footer.instagram": "instagram",
     "footer.copyright": "copyright",
 }
 
@@ -172,9 +178,10 @@ def build_footer(lang, depth, i18n, in_legal=False):
     def attr(key):
         return ' data-i18n="%s"' % key if i18n else ""
 
-    # index.html rewrites these two hrefs at runtime, and finds them by id.
+    # index.html rewrites these three hrefs at runtime, and finds them by id.
     privacy_id = ' id="footer-privacy-link"' if i18n else ""
     terms_id = ' id="footer-terms-link"' if i18n else ""
+    instagram_id = ' id="footer-instagram-link"' if i18n else ""
 
     html = f"""<footer class="footer">
     <div class="footer-inner">
@@ -204,7 +211,7 @@ def build_footer(lang, depth, i18n, in_legal=False):
                 </div>
                 <div class="footer-col">
                     <h4{attr('footer.connect')}>{s['connect']}</h4>
-                    <a href="{INSTAGRAM_URL}" target="_blank" rel="noopener">Instagram</a>
+                    <a href="{s['instagram']}"{instagram_id} target="_blank" rel="noopener">Instagram</a>
                     <a href="{root}pricing{sfx}.html"{attr('nav.pricing')}>{s['pricing']}</a>
                     <a href="{root}help{sfx}.html"{attr('footer.help')}>{s['help']}</a>
                     <a href="{root}contact{sfx}.html"{attr('footer.contact')}>{s['contact']}</a>

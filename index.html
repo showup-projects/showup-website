@@ -1567,7 +1567,7 @@
                 </div>
                 <div class="footer-col">
                     <h4 data-i18n="footer.connect">Connect</h4>
-                    <a href="https://instagram.com/showupcounts" target="_blank" rel="noopener">Instagram</a>
+                    <a href="https://www.instagram.com/showup.global/" id="footer-instagram-link" target="_blank" rel="noopener">Instagram</a>
                     <a href="pricing.html" data-i18n="nav.pricing">Pricing</a>
                     <a href="help.html" data-i18n="footer.help">Help Center</a>
                     <a href="contact.html" data-i18n="footer.contact">Contact</a>
@@ -1821,6 +1821,7 @@
             'footer.terms': 'Terms of Service',
             'footer.help': 'Help Center',
             'footer.contact': 'Contact',
+            'footer.instagram': 'https://www.instagram.com/showup.global/',
             'footer.copyright': '\u00a9 2026 Showup. All rights reserved.',
             'footer.appstore': 'App Store',
             'footer.playstore': 'Google Play'
@@ -1899,6 +1900,7 @@
             'footer.terms': '이용약관',
             'footer.help': '고객 센터',
             'footer.contact': '문의',
+            'footer.instagram': 'https://www.instagram.com/showup.kr/',
             'footer.copyright': '\u00a9 2026 Showup. 모든 권리 보유.',
             'footer.appstore': 'App Store',
             'footer.playstore': 'Google Play'
@@ -1977,6 +1979,7 @@
             'footer.terms': 'Nutzungsbedingungen',
             'footer.help': 'Hilfe-Center',
             'footer.contact': 'Kontakt',
+            'footer.instagram': 'https://www.instagram.com/showup.global/',
             'footer.copyright': '\u00a9 2026 Showup. Alle Rechte vorbehalten.',
             'footer.appstore': 'App Store',
             'footer.playstore': 'Google Play'
@@ -2044,6 +2047,11 @@
         var termsLink = document.getElementById('footer-terms-link');
         if (privacyLink) privacyLink.href = lang === 'en' ? 'legal/privacy.html' : 'legal/privacy-' + lang + '.html';
         if (termsLink) termsLink.href = lang === 'en' ? 'legal/terms.html' : 'legal/terms-' + lang + '.html';
+
+        // Korean has its own Instagram account; the URL per language comes from
+        // tools/sync_footer.py through the dictionaries above.
+        var instagramLink = document.getElementById('footer-instagram-link');
+        if (instagramLink && strings['footer.instagram']) instagramLink.href = strings['footer.instagram'];
 
         // Update Help Center links (footer + pricing prompt) to open in the current language
         var helpFile = lang === 'en' ? 'help.html' : 'help-' + lang + '.html';
