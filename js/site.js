@@ -58,7 +58,7 @@
         ko: {
             'nav.features': '기능', 'nav.uses': '활용', 'nav.pricing': '요금제', 'nav.help': '고객 센터', 'nav.faq': '자주 묻는 질문',
             'nav.getapp': '앱 다운로드', 'nav.menu': '메뉴', 'nav.langAria': '언어 변경',
-            'pop.title': 'Showup 받기', 'pop.sub': '아이폰과 안드로이드에서 무료로 시작하세요.',
+            'pop.title': 'Showup 받기', 'pop.sub': '지금 바로 무료로 시작하세요.',
 
             'use.more': '자세히 보기',
             'use.gyms.name': '체육관 / 박스',
@@ -71,7 +71,7 @@
             'use.myself.pitch': '나만의 운동 일지. 운동을 기록하고 PR이 오르는 걸 지켜봐요. 무료, 카드 등록 없이.',
             'also.title': '이런 분들도 써요',
 
-            'cta.title': '오늘의 운동이 쌓이는 곳.', 'cta.sub': '아이폰과 안드로이드에서 무료로 시작하세요.',
+            'cta.title': '오늘의 운동이 쌓이는 곳.', 'cta.sub': '지금 바로 무료로 시작하세요.',
 
             'footer.desc': '성취를 나누고, 꾸준히 쇼업하세요.', 'footer.instagram': 'Showup 인스타그램',
             'footer.pricing': '요금제', 'footer.help': '고객 센터', 'footer.contact': '문의',

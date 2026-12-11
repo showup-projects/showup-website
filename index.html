@@ -39,7 +39,7 @@
                 <img class="hero-img" src="assets/images/hero2-bg.jpg" alt="" width="1920" height="1344" fetchpriority="high">
             </picture>
             <h1 class="hero-fade" data-i18n-html="hero.title"></h1>
-            <p class="hero-sub hero-fade d2" data-i18n="hero.sub"></p>
+            <p class="hero-sub hero-fade d2" data-i18n-html="hero.sub"></p>
             <div class="store-row hero-fade d3" data-stores></div>
             <a href="#features" class="hero-chevron" data-i18n-aria="hero.scroll">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
@@ -54,6 +54,18 @@
             <p class="lead" data-i18n="clips.lead"></p>
         </div>
         <div class="clip-stage">
+            <!-- Owner 12-11: space cards on both sides of the phone, after their 2026 ad, built as HTML
+                 (pictures: _tools/spaces-src/build_spaces.py); the outer ones fade out. Decorative. -->
+            <div class="clip-spaces" aria-hidden="true">
+                <div class="sp out-l r1"><img class="sp-ban" src="shots/spaces/sunrise-banner.webp" alt="" loading="lazy" decoding="async"><span class="sp-more"></span><img class="sp-logo" src="shots/spaces/sunrise-logo.webp" alt="" loading="lazy" decoding="async"><span class="sp-name">Sunrise Run Club</span></div>
+                <div class="sp in-l r1"><img class="sp-ban" src="shots/spaces/gym-banner.webp" alt="" loading="lazy" decoding="async"><span class="sp-more"></span><img class="sp-logo" src="shots/spaces/gym-logo.webp" alt="" loading="lazy" decoding="async"><span class="sp-name">Showup Gym</span></div>
+                <div class="sp out-l r2"><img class="sp-ban" src="shots/spaces/swim-banner.webp" alt="" loading="lazy" decoding="async"><span class="sp-more"></span><span class="sp-logo sp-letter c-blue">MS</span><span class="sp-name">Masters Swim</span></div>
+                <div class="sp in-l r2"><img class="sp-ban" src="shots/spaces/hybrid-banner.webp" alt="" loading="lazy" decoding="async"><span class="sp-more"></span><img class="sp-logo" src="shots/spaces/he-logo.svg" alt="" loading="lazy" decoding="async"><span class="sp-name">Hybrid Engine Club</span></div>
+                <div class="sp in-r r1"><img class="sp-ban" src="shots/spaces/training-banner.webp" alt="" loading="lazy" decoding="async"><span class="sp-more"></span><img class="sp-logo" src="shots/spaces/training-logo.webp" alt="" loading="lazy" decoding="async"><span class="sp-name">SHOWUP Training</span></div>
+                <div class="sp out-r r1"><img class="sp-ban" src="shots/spaces/coach-banner.webp" alt="" loading="lazy" decoding="async"><span class="sp-more"></span><span class="sp-logo sp-letter c-orange">D</span><span class="sp-name">Coach Dana · 1:1</span></div>
+                <div class="sp in-r r2"><img class="sp-ban" src="shots/spaces/postwod-banner.webp" alt="" loading="lazy" decoding="async"><span class="sp-more"></span><img class="sp-logo" src="shots/spaces/postwod-logo.webp" alt="" loading="lazy" decoding="async"><span class="sp-name">Post-WOD Crew</span></div>
+                <div class="sp out-r r2"><img class="sp-ban" src="shots/spaces/comp-banner.webp" alt="" loading="lazy" decoding="async"><span class="sp-more"></span><span class="sp-logo sp-letter c-purple">CP</span><span class="sp-name">Comp Prep</span></div>
+            </div>
             <div class="phone">
                 <!-- The script fills the screen: a language with recorded clips (js/site.js
                      CLIP_LANGS) plays shots/<lang>/clips/clipN.mp4 for each chip's data-clip;
@@ -120,8 +132,8 @@
 window.PAGE_T = {
     en: {
         'page.title': 'Showup — Share your grind. Keep showing up.',
-        'hero.title': 'Share your grind.<br>Keep showing up.',
-        'hero.sub': 'Workouts, bookings, memberships and community in one app — for your gym, your crew, or just you.',
+        'hero.title': 'Train your way.<br>One app for all.',
+        'hero.sub': 'Your box, your crew, or just you.<br>Workout logs, class booking, memberships and community, all in&nbsp;Showup.',
         'hero.scroll': 'Scroll down',
 
         'clips.title': 'See it in action.',
@@ -150,11 +162,11 @@ window.PAGE_T = {
     },
     ko: {
         'page.title': 'Showup — 성취를 나누고, 꾸준히 쇼업하세요',
-        'hero.title': '크루와 함께 땀 흘리고,<br>성취를 나눠요.',
-        'hero.sub': '운동 기록, 수업 예약, 멤버십, 커뮤니티까지 앱 하나로. 우리 박스든, 크루든, 나 혼자든.',
+        'hero.title': '운동하는 방식은 달라도,<br>앱은 하나로.',
+        'hero.sub': '우리 박스든, 크루든, 나 혼자든.<br>운동 기록, 수업 예약, 멤버십, 커뮤니티까지 Showup으로.',
         'hero.scroll': '아래로 스크롤',
 
-        'clips.title': 'Showup, 이렇게 써요.',
+        'clips.title': '이렇게 쓸 수 있어요.',
         'clips.lead': '매일 쓰게 될 핵심 기능을 짧은 클립으로 만나 보세요.',
         'clip1.title': '서식과 PR %로 와드 만들기',
         'clip2.title': '와드마다 코칭 노트와 댓글',
