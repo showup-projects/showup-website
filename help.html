@@ -472,8 +472,8 @@
                     <thead><tr><th>Role</th><th>Can</th></tr></thead>
                     <tbody>
                         <tr><td class="role-name">Admin<span class="role-inherits">Everything Staff can, plus:</span></td><td><ul><li>Archive or delete the Space</li><li>Delete session types</li></ul></td></tr>
-                        <tr><td class="role-name">Staff<span class="role-inherits">Everything a Coach can, plus:</span></td><td><ul><li>Edit Space settings and session types</li><li>Manage members and assign roles (up to Staff)</li><li>Accept or decline join requests</li><li>Turn QR join requests on or off</li><li>Edit or delete any workout</li><li>Delete any score or comment</li><li>Moderate posts and media</li><li>Add, edit and delete Space Exercises</li><li>Turn booking on and manage membership plans</li><li>Delete schedules, and cancel the bookings on them</li><li>Create, edit or remove any member's membership hold in the current membership period</li><li>Renew a membership: add a period, grant bonus days, or set an exact expiry</li></ul></td></tr>
-                        <tr><td class="role-name">Coach<span class="role-inherits">Everything a Member can, plus:</span></td><td><ul><li>Create and edit their own workouts</li><li>Invite new members</li><li>Show and share the Space's QR code</li><li>See the member list even when the Space hides it from members</li><li>Add and manage their own media in the library</li><li>Create and edit schedules, be assigned to them, and add or remove participants</li></ul></td></tr>
+                        <tr><td class="role-name">Staff<span class="role-inherits">Everything a Coach can, plus:</span></td><td><ul><li>Edit Space settings and session types</li><li>Manage members and assign roles (up to Staff)</li><li>Accept or decline join requests</li><li>Turn QR join requests on or off</li><li>Delete any workout</li><li>Delete any score or comment</li><li>Moderate posts and media</li><li>Add, edit and delete Space Exercises</li><li>Turn booking on and manage membership plans</li><li>Delete schedules, and cancel the bookings on them</li><li>Create, edit or remove any member's membership hold in the current membership period</li><li>Renew a membership: add a period, grant bonus days, or set an exact expiry</li></ul></td></tr>
+                        <tr><td class="role-name">Coach<span class="role-inherits">Everything a Member can, plus:</span></td><td><ul><li>Create workouts and edit any workout</li><li>Invite new members</li><li>Show and share the Space's QR code</li><li>See the member list even when the Space hides it from members</li><li>Add and manage their own media in the library</li><li>Create and edit schedules, be assigned to them, and add or remove participants</li></ul></td></tr>
                         <tr><td class="role-name">Member<span class="role-inherits">The default role:</span></td><td><ul><li>Log scores on workouts</li><li>Add comments and reactions</li><li>Write community posts</li><li>View the community, members (unless the Space hides its member list) and Media Library</li><li>Book classes, join waitlists, and manage their own holds</li></ul></td></tr>
                     </tbody>
                 </table>
@@ -560,7 +560,7 @@
 <article hidden class="help-article" data-article="workout-edit">
                 <h1>Edit a Workout</h1>
                 <p>
-                    Open the workout and tap the edit icon. Within a Space, a <a data-target="roles" href="#roles">Coach</a> can edit their own workouts and Staff can edit any workout. For collaborative workouts, only the Space that created the workout can change its settings — Spaces that joined as collaborators can still log scores and comment.
+                    Open the workout, tap the <strong>⋯</strong> menu and choose <strong>Edit Workout</strong>. Within a Space, a <a data-target="roles" href="#roles">Coach</a> or higher can edit any workout, not only their own. A collaborative workout can only be edited by a Coach or higher of the Space that created it — Spaces that joined as collaborators can still log scores and comment.
                 </p>
                 <h2>What can't be changed</h2>
                 <p>
@@ -624,7 +624,7 @@
                     <li><strong>Archive (soft)</strong> — if anyone has logged a score, or if multiple Spaces are collaborating, the workout is archived rather than deleted. It's hidden from lists but score history and the leaderboard are preserved. It can be unarchived any time.</li>
                     <li><strong>Delete (permanent)</strong> — if no scores have been logged and only one Space is involved, you can delete it outright. This can't be undone, so you'll see a confirmation prompt.</li>
                 </ul>
-                <p>Editing or deleting any workout requires <a data-target="roles" href="#roles">Staff</a>; Coaches can remove their own workouts.</p>
+                <p>Archiving, unarchiving or deleting a workout takes <a data-target="roles" href="#roles">Staff</a> or higher in the Space that created it. Coaches can edit workouts, but not remove them.</p>
             </article>
 <article hidden class="help-article" data-article="workout-collab">
                 <h1>Collaborative workouts</h1>
@@ -1209,7 +1209,7 @@
             </article>
                 <div class="help-contact-box">
                 <p>Didn't find what you need? <a href="contact.html">Contact us</a>.</p>
-                <p class="help-updated">Last updated: October 27, 2026 · <a href="legal/privacy.html">Privacy Policy</a> · <a href="legal/terms.html">Terms of Service</a></p>
+                <p class="help-updated">Last updated: December 13, 2026 · <a href="legal/privacy.html">Privacy Policy</a> · <a href="legal/terms.html">Terms of Service</a></p>
             </div>
             </div>
         </div>

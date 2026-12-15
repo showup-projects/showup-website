@@ -472,8 +472,8 @@
                     <thead><tr><th>역할</th><th>할 수 있는 일</th></tr></thead>
                     <tbody>
                         <tr><td class="role-name">관리자<span class="role-inherits">모든 스태프 권한 + 다음:</span></td><td><ul><li>스페이스 아카이브 또는 삭제</li><li>세션 유형 삭제</li></ul></td></tr>
-                        <tr><td class="role-name">스태프<span class="role-inherits">모든 코치 권한 + 다음:</span></td><td><ul><li>스페이스 설정 및 세션 유형 편집</li><li>멤버 관리 및 역할 지정 (스태프까지)</li><li>가입 요청 수락 또는 거절</li><li>QR 가입 요청 받기 켜기 또는 끄기</li><li>모든 워크아웃 편집 또는 삭제</li><li>모든 점수 또는 댓글 삭제</li><li>게시물 및 미디어 관리</li><li>스페이스 운동 추가·편집·삭제</li><li>예약 기능 켜기 및 멤버십 플랜 관리</li><li>일정 삭제 및 그 일정의 예약 취소</li><li>현재 멤버십 기간에 있는 모든 멤버의 멤버십 홀딩 생성·수정·삭제</li><li>멤버십 재등록: 기간 추가, 서비스 일수 부여, 만료일 직접 지정</li></ul></td></tr>
-                        <tr><td class="role-name">코치<span class="role-inherits">모든 멤버 권한 + 다음:</span></td><td><ul><li>자신의 워크아웃 생성 및 편집</li><li>신규 멤버 초대</li><li>스페이스 QR 코드 보여 주기 및 공유</li><li>스페이스가 멤버에게 멤버 목록을 숨겨도 멤버 목록 보기</li><li>라이브러리에서 자신의 미디어 추가 및 관리</li><li>일정 생성·편집, 일정에 배정, 참가자 추가 및 제외</li></ul></td></tr>
+                        <tr><td class="role-name">스태프<span class="role-inherits">모든 코치 권한 + 다음:</span></td><td><ul><li>스페이스 설정 및 세션 유형 편집</li><li>멤버 관리 및 역할 지정 (스태프까지)</li><li>가입 요청 수락 또는 거절</li><li>QR 가입 요청 받기 켜기 또는 끄기</li><li>모든 워크아웃 삭제</li><li>모든 점수 또는 댓글 삭제</li><li>게시물 및 미디어 관리</li><li>스페이스 운동 추가·편집·삭제</li><li>예약 기능 켜기 및 멤버십 플랜 관리</li><li>일정 삭제 및 그 일정의 예약 취소</li><li>현재 멤버십 기간에 있는 모든 멤버의 멤버십 홀딩 생성·수정·삭제</li><li>멤버십 재등록: 기간 추가, 서비스 일수 부여, 만료일 직접 지정</li></ul></td></tr>
+                        <tr><td class="role-name">코치<span class="role-inherits">모든 멤버 권한 + 다음:</span></td><td><ul><li>워크아웃 생성 및 모든 워크아웃 편집</li><li>신규 멤버 초대</li><li>스페이스 QR 코드 보여 주기 및 공유</li><li>스페이스가 멤버에게 멤버 목록을 숨겨도 멤버 목록 보기</li><li>라이브러리에서 자신의 미디어 추가 및 관리</li><li>일정 생성·편집, 일정에 배정, 참가자 추가 및 제외</li></ul></td></tr>
                         <tr><td class="role-name">멤버<span class="role-inherits">기본 역할:</span></td><td><ul><li>워크아웃에 점수 기록</li><li>댓글 및 반응 추가</li><li>커뮤니티 게시물 작성</li><li>커뮤니티, 멤버(스페이스가 멤버 목록을 숨기지 않은 경우), 미디어 라이브러리 보기</li><li>수업 예약, 대기자 명단 참여, 본인 홀딩 관리</li></ul></td></tr>
                     </tbody>
                 </table>
@@ -560,7 +560,7 @@
 <article hidden class="help-article" data-article="workout-edit">
                 <h1>워크아웃 편집하기</h1>
                 <p>
-                    워크아웃을 열고 편집 아이콘을 누르세요. 스페이스 안에서 <a data-target="roles" href="#roles">코치</a>는 자신의 워크아웃을, 스태프는 모든 워크아웃을 편집할 수 있습니다. 콜라보 워크아웃의 경우, 워크아웃을 만든 스페이스만 설정을 변경할 수 있으며 — 콜라보로 참여한 스페이스는 점수 기록과 댓글은 계속 가능합니다.
+                    워크아웃을 열고 <strong>⋯</strong> 메뉴에서 <strong>운동 편집</strong>을 누르세요. 스페이스 안에서는 <a data-target="roles" href="#roles">코치</a> 이상이면 다른 사람이 만든 것까지 모든 워크아웃을 편집할 수 있습니다. 콜라보 워크아웃은 워크아웃을 만든 스페이스의 코치 이상만 편집할 수 있으며 — 콜라보로 참여한 스페이스는 점수 기록과 댓글은 계속 가능합니다.
                 </p>
                 <h2>변경할 수 없는 항목</h2>
                 <p>
@@ -624,7 +624,7 @@
                     <li><strong>아카이브 (소프트)</strong> — 누군가 이미 점수를 기록했거나 여러 스페이스가 함께 진행 중이라면, 삭제 대신 아카이브됩니다. 목록에서는 숨겨지지만 점수 기록과 리더보드는 그대로 유지되며, 언제든 아카이브를 해제할 수 있습니다.</li>
                     <li><strong>삭제 (영구)</strong> — 아직 점수가 없고 참여 스페이스가 하나뿐이라면 영구 삭제할 수 있습니다. 되돌릴 수 없으므로 확인 알림이 표시됩니다.</li>
                 </ul>
-                <p>모든 워크아웃을 편집·삭제하려면 <a data-target="roles" href="#roles">스태프</a> 권한이 필요하며, 코치는 자신의 워크아웃을 제거할 수 있습니다.</p>
+                <p>워크아웃을 아카이브하거나, 아카이브를 해제하거나, 삭제하려면 워크아웃을 만든 스페이스의 <a data-target="roles" href="#roles">스태프</a> 이상이어야 합니다. 코치는 워크아웃을 편집할 수 있지만 제거할 수는 없습니다.</p>
             </article>
 <article hidden class="help-article" data-article="workout-collab">
                 <h1>콜라보 워크아웃</h1>
@@ -1209,7 +1209,7 @@
             </article>
                 <div class="help-contact-box">
                 <p>원하는 내용을 찾지 못하셨나요? <a href="contact-ko.html">문의하기</a>.</p>
-                <p class="help-updated">최종 업데이트: 2026년 10월 27일 · <a href="legal/privacy-ko.html">개인정보처리방침</a> · <a href="legal/terms-ko.html">이용약관</a></p>
+                <p class="help-updated">최종 업데이트: 2026년 12월 13일 · <a href="legal/privacy-ko.html">개인정보처리방침</a> · <a href="legal/terms-ko.html">이용약관</a></p>
             </div>
             </div>
         </div>
