@@ -320,7 +320,13 @@ html[lang="ko"] .plan-c ul li { letter-spacing: -0.02em; }
 .start .step-text-col p { color: rgba(10, 10, 10, .78); line-height: 1.75; }
 .start .step-num { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-bottom: 14px; border-radius: 50%; background: var(--text); color: #fff; font-size: .95rem; font-weight: 750; }
 .start .phones { display: flex; gap: 16px; }
-.start .phone { width: 190px; margin: 0; }
+/* The screenshot draws its own bezel (see the top of this file). The home clip's .phone (site.css)
+   also gives this figure a white box, a hairline and a shadow; without --phone-w its corners are
+   square, so it showed as a rectangle behind each phone. */
+.start .phone {
+    width: 190px; margin: 0; padding: 0; border-radius: 0; background: none; box-shadow: none;
+    touch-action: auto; user-select: auto; -webkit-user-select: auto;
+}
 .start-bottom { margin-top: 64px; }
 .start-bottom-note { padding: 18px 22px; border-radius: 18px; background: var(--surface); color: var(--text-2); line-height: 1.7; }
 .start-cta { margin-top: 40px; padding: clamp(32px, 5vw, 56px); border-radius: var(--r-xl); background: var(--pill-bg); color: #fff; text-align: center; }
