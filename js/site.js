@@ -449,3 +449,62 @@
 
     applyLang();
 })();
+
+/* ============================================================
+   Start guides: each step shows one clip (<figure class="phone step-clip">). It plays once as it
+   comes into view, pauses while out of view, and then waits with a replay button: nothing plays
+   again by itself. With reduced motion it waits for the play button.
+   ============================================================ */
+(function () {
+    'use strict';
+    var figs = document.querySelectorAll('.step-clip');
+    if (!figs.length) return;
+    var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ko = (document.documentElement.lang || '').indexOf('ko') === 0;
+    var LABEL = { play: ko ? '재생' : 'Play', replay: ko ? '다시 보기' : 'Replay' };
+
+    Array.prototype.forEach.call(figs, function (fig) {
+        var video = fig.querySelector('video');
+        var button = fig.querySelector('.clip-replay');
+        if (!video || !button) return;
+        // 'ready' (not started), 'playing', 'done' (played to the end, waits for the button)
+        var state = 'ready', inView = false;
+        video.muted = true;
+
+        function showButton() {
+            button.hidden = state === 'playing' || (state === 'ready' && !reduceMotion);
+            button.classList.toggle('is-done', state === 'done');
+            button.setAttribute('aria-label', state === 'done' ? LABEL.replay : LABEL.play);
+        }
+        function play() {
+            state = 'playing';
+            showButton();
+            var p = video.play();
+            // A browser that refuses to start it (low power mode) gets the play button instead.
+            if (p && p.catch) p.catch(function () {
+                if (state === 'playing' && video.paused) { state = 'ready'; reduceMotion = true; showButton(); }
+            });
+        }
+        function sync() {
+            var visible = inView && !document.hidden;
+            if (state === 'playing') {
+                if (!visible) video.pause();
+                else if (video.paused) play();
+            } else if (state === 'ready' && visible && !reduceMotion) {
+                play();
+            }
+        }
+
+        video.addEventListener('ended', function () { state = 'done'; showButton(); });
+        button.addEventListener('click', function () {
+            if (state === 'done') video.currentTime = 0;
+            play();
+        });
+        document.addEventListener('visibilitychange', sync);
+        new IntersectionObserver(function (entries) {
+            inView = entries[0].isIntersecting;
+            sync();
+        }, { threshold: 0.6 }).observe(fig);
+        showButton();
+    });
+})();
