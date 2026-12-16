@@ -276,30 +276,44 @@
     $$('[data-close-menu]').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
     matchMedia('(min-width: 901px)').addEventListener('change', function (e) { if (e.matches) setMenu(false); });
 
-    /* ---------- Clips: the whole phone plays one clip; its chip fills as it plays, then the next ---------- */
+    /* ---------- Clips: four categories on top, that category's clips as chips under the phone.
+       Owner 12-16: nothing moves on by itself. The chosen clip plays once (its chip fills as it
+       plays), then waits on its last frame with a replay button. ---------- */
     var clips = (function () {
         var section = $('#features.clips');
         if (!section) return null;
         var phone = $('.phone', section);
         var screen = $('#clipScreen');
         var chipsEl = $('#clipChips');
+        var catsEl = $('#clipCats');
         var chips = $$('.chip', chipsEl);
+        var cats = $$('.clip-cat', catsEl);
+        var subs = $$('.clip-cat-sub', section);
+        var replay = $('#clipReplay');
         var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
         // Languages with recorded clips: shots/<lang>/clips/clipN.mp4 (+ clipN.jpg, its first
-        // frame). Any other language shows each chip's still for STILL_MS.
+        // frame). Any other language shows each chip's still, and so does a chip whose
+        // data-clip-langs leaves the language out.
         var CLIP_LANGS = { ko: true, en: true };
-        var STILL_MS = 5200;
-        var active = 0, inView = false, focused = false, built = '', media = [], video = false;
-        section.style.setProperty('--dur', STILL_MS + 'ms');
+        var active = 0, inView = false, built = '', media = [], video = false;
+        // The chosen clip: 'ready' (not started), 'playing', 'done' (played once, waits).
+        // Reduced motion stays on 'ready' until the play button.
+        var state = 'ready';
 
-        function paused() { return reduceMotion || !inView || focused || document.hidden; }
+        function catOf(i) { return chips[i].getAttribute('data-cat'); }
+        function firstOf(cat) {
+            for (var k = 0; k < chips.length; k++) if (catOf(k) === cat) return k;
+            return 0;
+        }
 
         function build(dir) {
             video = !!CLIP_LANGS[dir];
             if (built === dir) return;
             built = dir;
             screen.innerHTML = chips.map(function (c, k) {
-                if (video) {
+                // data-clip-langs="ko": a clip recorded only in those languages; others show its still.
+                var langs = c.getAttribute('data-clip-langs');
+                if (video && (!langs || langs.split(' ').indexOf(dir) >= 0)) {
                     var base = ROOT + 'shots/' + dir + '/clips/clip' + c.getAttribute('data-clip');
                     return '<video class="clip-shot" muted playsinline disablepictureinpicture preload="' + (k ? 'none' : 'auto') +
                         '" poster="' + base + '.jpg" src="' + base + '.mp4"></video>';
@@ -310,7 +324,7 @@
             media = $$('.clip-shot', screen);
             section.classList.toggle('has-video', video);
             media.forEach(function (m, k) {
-                if (m.tagName === 'VIDEO') m.addEventListener('ended', function () { if (k === active) setActive(active + 1, true); });
+                if (m.tagName === 'VIDEO') m.addEventListener('ended', function () { if (k === active) { state = 'done'; sync(); } });
             });
         }
         function relabel() {
@@ -319,18 +333,20 @@
                 if (m.tagName === 'VIDEO') m.setAttribute('aria-label', label); else m.alt = label;
             });
         }
-        // Only the chosen clip plays, and only while the phone is on screen.
+        // Only the chosen clip plays, only while the phone is on screen, and only once.
         function sync() {
-            section.classList.toggle('is-paused', paused());
+            var v = media[active];
+            var isVideo = !!v && v.tagName === 'VIDEO';
             media.forEach(function (m, k) {
                 if (m.tagName !== 'VIDEO') return;
-                if (k !== active || paused()) { if (!m.paused) m.pause(); return; }
+                if (k !== active || state !== 'playing' || !inView || document.hidden) { if (!m.paused) m.pause(); return; }
                 m.preload = 'auto';
                 var p = m.play();
                 if (p && p.catch) p.catch(function () {});
-                var next = media[(k + 1) % media.length];   // fetch the next one ahead
-                if (next.preload === 'none') next.preload = 'auto';
             });
+            replay.hidden = !isVideo || state === 'playing';
+            replay.classList.toggle('is-done', state === 'done');
+            replay.setAttribute('aria-label', t(state === 'done' ? 'clips.replay' : 'clips.play') + ': ' + chips[active].textContent.trim());
         }
         // A clip's chip fills with the clip's own time, so it reaches the end as the clip does.
         (function tick() {
@@ -339,14 +355,22 @@
             if (!video || !v || !v.duration) return;
             $('.chip-fill', chips[active]).style.transform = 'scaleX(' + Math.min(1, v.currentTime / v.duration) + ')';
         })();
-        function centerChip(i, smooth) {
-            var c = chips[i];
-            chipsEl.scrollTo({ left: c.offsetLeft + c.offsetWidth / 2 - chipsEl.clientWidth / 2, behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
+        function showCat(cat) {
+            cats.forEach(function (c) {
+                var on = c.getAttribute('data-cat') === cat;
+                c.classList.toggle('is-active', on);
+                c.setAttribute('aria-selected', String(on));
+                c.tabIndex = on ? 0 : -1;
+            });
+            subs.forEach(function (p) { p.hidden = p.getAttribute('data-cat-sub') !== cat; });
+            chips.forEach(function (c) { c.hidden = c.getAttribute('data-cat') !== cat; });
         }
-        function setActive(i, smooth) {
+        // play: start the clip now (a click). Otherwise it starts when the phone comes on
+        // screen, unless reduced motion asks for the play button.
+        function setActive(i, play) {
             i = (i + chips.length) % chips.length;
             chips.forEach(function (c, k) {
-                c.classList.remove('is-active');
+                c.classList.toggle('is-active', k === i);
                 c.setAttribute('aria-selected', String(k === i));
                 c.tabIndex = k === i ? 0 : -1;
                 $('.chip-fill', c).style.transform = '';
@@ -355,31 +379,49 @@
                 m.classList.toggle('is-active', k === i);
                 m.classList.toggle('is-prev', k < i);
             });
-            void chipsEl.offsetWidth; // restart the fill animation (stills)
-            chips[i].classList.add('is-active');
             screen.setAttribute('aria-labelledby', chips[i].id);
             active = i;
+            showCat(catOf(i));
             if (media[i] && media[i].tagName === 'VIDEO') { try { media[i].currentTime = 0; } catch (e) { /* not loaded yet */ } }
+            state = play || !reduceMotion ? 'playing' : 'ready';
             sync();
-            centerChip(i, smooth);
         }
 
+        cats.forEach(function (c) {
+            c.addEventListener('click', function () { setActive(firstOf(c.getAttribute('data-cat')), true); });
+        });
         chips.forEach(function (c, k) {
             c.addEventListener('click', function () { setActive(k, true); });
-            $('.chip-fill', c).addEventListener('animationend', function () { if (k === active && !video) setActive(active + 1, true); });
         });
-        // Arrow keys move between chips (tab pattern).
-        chipsEl.addEventListener('keydown', function (e) {
-            var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        replay.addEventListener('click', function () {
+            try { media[active].currentTime = 0; } catch (e) { /* not loaded yet */ }
+            state = 'playing';
+            sync();
+        });
+        // Arrow keys move between tabs: the four categories, or the chips of one category.
+        function step(e) { return e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; }
+        catsEl.addEventListener('keydown', function (e) {
+            var d = step(e);
             if (!d) return;
             e.preventDefault();
-            setActive(active + d, true);
-            chips[active].focus();
+            var ci = cats.findIndex(function (c) { return c.getAttribute('data-cat') === catOf(active); });
+            var next = cats[(ci + d + cats.length) % cats.length];
+            setActive(firstOf(next.getAttribute('data-cat')), true);
+            next.focus();
+        });
+        chipsEl.addEventListener('keydown', function (e) {
+            var d = step(e);
+            if (!d) return;
+            e.preventDefault();
+            var same = chips.filter(function (c) { return c.getAttribute('data-cat') === catOf(active); });
+            var next = same[(same.indexOf(chips[active]) + d + same.length) % same.length];
+            setActive(chips.indexOf(next), true);
+            next.focus();
         });
 
-        // Swipe the phone left or right to change clips.
+        // Swipe the phone left or right for the next or previous clip (across categories).
         var startX = null, startY = 0;
-        phone.addEventListener('pointerdown', function (e) { startX = e.clientX; startY = e.clientY; });
+        phone.addEventListener('pointerdown', function (e) { if (e.target.closest('.clip-replay')) return; startX = e.clientX; startY = e.clientY; });
         phone.addEventListener('pointerup', function (e) {
             if (startX === null) return;
             var dx = e.clientX - startX, dy = e.clientY - startY;
@@ -388,13 +430,7 @@
         });
         phone.addEventListener('pointercancel', function () { startX = null; });
 
-        // A mouse over the phone or the chips does NOT pause them (owner, 12-07); only a
-        // chip reached with the keyboard holds the clip still, so it can be read.
-        chipsEl.addEventListener('focusin', function () { focused = chipsEl.matches(':focus-within:has(:focus-visible)'); sync(); });
-        chipsEl.addEventListener('focusout', function () { focused = false; sync(); });
         document.addEventListener('visibilitychange', sync);
-        window.addEventListener('resize', function () { centerChip(active, false); });
-
         new IntersectionObserver(function (entries) {
             inView = entries[0].isIntersecting;
             sync();
@@ -406,7 +442,7 @@
                 var changed = built !== dir;
                 build(dir);
                 relabel();
-                if (changed) setActive(active, false); else centerChip(active, false);
+                if (changed) setActive(active, false); else sync();
             }
         };
     })();

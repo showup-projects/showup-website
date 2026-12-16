@@ -47,11 +47,22 @@
         </div>
     </section>
 
-    <!-- ============ FEATURE CLIPS: the whole phone, one clip at a time ============ -->
+    <!-- ============ FEATURE CLIPS: four categories; the visitor picks a clip, it plays once ============ -->
     <section class="clips" id="features" aria-labelledby="clipsTitle">
         <div class="wrap center clips-head">
             <h2 class="section-title" id="clipsTitle" data-i18n="clips.title"></h2>
-            <p class="lead" data-i18n="clips.lead"></p>
+            <!-- Owner 12-16 (option 5): the categories on top, that category's clips as chips under
+                 the phone. Nothing moves on by itself: a clip plays once, then waits. -->
+            <div class="clip-cats" id="clipCats" role="tablist" data-i18n-aria="clips.cats">
+                <button class="clip-cat" id="clipCat0" role="tab" data-cat="log" data-i18n="cat.log"></button>
+                <button class="clip-cat" id="clipCat1" role="tab" data-cat="book" data-i18n="cat.book"></button>
+                <button class="clip-cat" id="clipCat2" role="tab" data-cat="member" data-i18n="cat.member"></button>
+                <button class="clip-cat" id="clipCat3" role="tab" data-cat="community" data-i18n="cat.community"></button>
+            </div>
+            <p class="lead clip-cat-sub" data-cat-sub="log" data-i18n="cat.log.sub"></p>
+            <p class="lead clip-cat-sub" data-cat-sub="book" data-i18n="cat.book.sub" hidden></p>
+            <p class="lead clip-cat-sub" data-cat-sub="member" data-i18n="cat.member.sub" hidden></p>
+            <p class="lead clip-cat-sub" data-cat-sub="community" data-i18n="cat.community.sub" hidden></p>
         </div>
         <div class="clip-stage">
             <!-- Owner 12-11: space cards on both sides of the phone, after their 2026 ad, built as HTML
@@ -71,16 +82,26 @@
                      CLIP_LANGS) plays shots/<lang>/clips/clipN.mp4 for each chip's data-clip;
                      any other shows the chip's data-shot still. -->
                 <div class="phone-screen" id="clipScreen" role="tabpanel" aria-labelledby="clipChip0"></div>
+                <!-- Shown before a clip has played (reduced motion) and after it ends -->
+                <button class="clip-replay" id="clipReplay" type="button" hidden>
+                    <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+                    <svg class="i-replay" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6L3.5 8.5"/><path d="M3.5 3.5v5h5"/></svg>
+                </button>
             </div>
         </div>
         <div class="clip-chips" id="clipChips" role="tablist" data-i18n-aria="clips.title">
-            <button class="chip" id="clipChip0" role="tab" data-clip="1" data-shot="start-add-workout"><span class="chip-fill"></span><span data-i18n="clip1.title"></span></button>
-            <button class="chip" id="clipChip1" role="tab" data-clip="2" data-shot="workout-detail"><span class="chip-fill"></span><span data-i18n="clip2.title"></span></button>
-            <button class="chip" id="clipChip2" role="tab" data-clip="3" data-shot="leaderboard"><span class="chip-fill"></span><span data-i18n="clip3.title"></span></button>
-            <button class="chip" id="clipChip3" role="tab" data-clip="4" data-shot="community"><span class="chip-fill"></span><span data-i18n="clip4.title"></span></button>
-            <button class="chip" id="clipChip4" role="tab" data-clip="5" data-shot="booking-detail"><span class="chip-fill"></span><span data-i18n="clip5.title"></span></button>
-            <button class="chip" id="clipChip5" role="tab" data-clip="6" data-shot="start-members"><span class="chip-fill"></span><span data-i18n="clip6.title"></span></button>
-            <button class="chip" id="clipChip6" role="tab" data-clip="7" data-shot="pr-detail"><span class="chip-fill"></span><span data-i18n="clip7.title"></span></button>
+            <!-- In category order; data-clip names shots/<lang>/clips/clipN.mp4 -->
+            <button class="chip" id="clipChip0" role="tab" data-cat="log" data-clip="1" data-shot="start-add-workout"><span class="chip-fill"></span><span data-i18n="clip1.title"></span></button>
+            <button class="chip" id="clipChip1" role="tab" data-cat="log" data-clip="3" data-shot="leaderboard"><span class="chip-fill"></span><span data-i18n="clip3.title"></span></button>
+            <button class="chip" id="clipChip2" role="tab" data-cat="log" data-clip="7" data-shot="pr-detail"><span class="chip-fill"></span><span data-i18n="clip7.title"></span></button>
+            <button class="chip" id="clipChip3" role="tab" data-cat="book" data-clip="8" data-shot="start-add-schedule"><span class="chip-fill"></span><span data-i18n="clip8.title"></span></button>
+            <button class="chip" id="clipChip4" role="tab" data-cat="book" data-clip="5a" data-shot="booking-detail"><span class="chip-fill"></span><span data-i18n="clip5a.title"></span></button>
+            <button class="chip" id="clipChip5" role="tab" data-cat="book" data-clip="5b" data-shot="booking"><span class="chip-fill"></span><span data-i18n="clip5b.title"></span></button>
+            <button class="chip" id="clipChip6" role="tab" data-cat="member" data-clip="9" data-shot="start-invite-member"><span class="chip-fill"></span><span data-i18n="clip9.title"></span></button>
+            <button class="chip" id="clipChip7" role="tab" data-cat="member" data-clip="6" data-shot="start-members"><span class="chip-fill"></span><span data-i18n="clip6.title"></span></button>
+            <button class="chip" id="clipChip8" role="tab" data-cat="member" data-clip="10" data-shot="start-holds"><span class="chip-fill"></span><span data-i18n="clip10.title"></span></button>
+            <button class="chip" id="clipChip9" role="tab" data-cat="community" data-clip="4p" data-shot="community"><span class="chip-fill"></span><span data-i18n="clip4.title"></span></button>
+            <button class="chip" id="clipChip10" role="tab" data-cat="community" data-clip="2n" data-shot="workout-detail"><span class="chip-fill"></span><span data-i18n="clip2.title"></span></button>
         </div>
     </section>
 
@@ -136,15 +157,29 @@ window.PAGE_T = {
         'hero.sub': 'Show up anywhere, with anyone, your way.',
         'hero.scroll': 'Scroll down',
 
-        'clips.title': 'See it in action.',
-        'clips.lead': 'The parts of Showup you’ll use every day, a few seconds each.',
-        'clip1.title': 'Build a WOD with formatting and PR %',
-        'clip2.title': 'Coach’s notes and comments on every WOD',
-        'clip3.title': 'Log your score, cheer each other on',
-        'clip4.title': 'From the notice board to a run after class',
-        'clip5.title': 'Book a class, or join the waitlist',
-        'clip6.title': 'Extend a membership in a few taps',
-        'clip7.title': 'Watch your PRs climb',
+        'clips.title': 'From your first rep to every moment you share.',
+        'clips.cats': 'Features',
+        'clips.play': 'Play',
+        'clips.replay': 'Replay',
+        'cat.log': 'Workouts',
+        'cat.log.sub': 'Log your training and see your progress at a glance.',
+        'cat.book': 'Booking',
+        'cat.book.sub': 'Book the classes and sessions you want in a few taps.',
+        'cat.member': 'Memberships',
+        'cat.member.sub': 'Passes and memberships, all in one place.',
+        'cat.community': 'Community',
+        'cat.community.sub': 'Stay close to the people you train with.',
+        'clip1.title': 'Add a workout',
+        'clip2.title': 'Leave a comment',
+        'clip3.title': 'Log a score',
+        'clip4.title': 'Post an update',
+        'clip5a.title': 'Book a class',
+        'clip5b.title': 'Join the waitlist',
+        'clip6.title': 'Extend a membership',
+        'clip8.title': 'Add a class',
+        'clip9.title': 'Invite a member',
+        'clip10.title': 'Add a hold',
+        'clip7.title': 'Log a PR',
 
         'uses.title': 'Made for how you train.',
         'uses.lead': 'Pick the one that sounds like you.',
@@ -166,15 +201,29 @@ window.PAGE_T = {
         'hero.sub': '어디서든, 누구와 함께든, 나만의 방식으로.<br>운동의 모든 순간을 Showup 하나로.',
         'hero.scroll': '아래로 스크롤',
 
-        'clips.title': '이렇게 쓸 수 있어요.',
-        'clips.lead': '매일 쓰게 될 핵심 기능을 짧은 클립으로 만나 보세요.',
-        'clip1.title': '서식과 PR %로 와드 만들기',
-        'clip2.title': '와드마다 코칭 노트와 댓글',
-        'clip3.title': '기록하고, 서로 응원해요',
-        'clip4.title': '공지부터 번개 러닝까지',
-        'clip5.title': '예약하고, 꽉 차면 대기',
-        'clip6.title': '멤버십 연장은 탭 몇 번',
-        'clip7.title': 'PR이 오르는 걸 한눈에',
+        'clips.title': '운동의 시작부터 함께하는 모든 순간까지.',
+        'clips.cats': '기능',
+        'clips.play': '재생',
+        'clips.replay': '다시 보기',
+        'cat.log': '운동 기록',
+        'cat.log.sub': '나의 운동을 기록하고, 성장 과정을 한눈에.',
+        'cat.book': '수업 예약',
+        'cat.book.sub': '원하는 클래스와 트레이닝을 간편하게 예약.',
+        'cat.member': '멤버십 관리',
+        'cat.member.sub': '이용권부터 멤버십까지, 한곳에서 편리하게.',
+        'cat.community': '커뮤니티',
+        'cat.community.sub': '운동을 함께하는 사람들과 소통하고 연결되기.',
+        'clip1.title': '운동 추가하기',
+        'clip2.title': '댓글 남기기',
+        'clip3.title': '점수 기록하기',
+        'clip4.title': '게시글 올리기',
+        'clip5a.title': '예약하기',
+        'clip5b.title': '대기 명단 올리기',
+        'clip6.title': '멤버십 연장하기',
+        'clip8.title': '수업 일정 추가하기',
+        'clip9.title': '멤버 초대하기',
+        'clip10.title': '홀딩 추가하기',
+        'clip7.title': 'PR 기록하기',
 
         'uses.title': '어떻게 운동하든, Showup으로.',
         'uses.lead': '나에게 맞는 쓰임을 골라 보세요.',

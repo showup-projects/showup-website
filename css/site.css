@@ -171,8 +171,8 @@ h1, h2, h3, .lead, .hero-sub, .page-sub { text-wrap: balance; }
 .clips { padding: clamp(88px, 11vw, 136px) 0 clamp(56px, 8vw, 96px); overflow: hidden; }
 .clips-head { margin-bottom: clamp(32px, 4vw, 48px); }
 .clip-stage {
-    /* The phone fits the screen height, up to 290px wide */
-    --phone-w: min(290px, calc((100svh - var(--nav-h) - 150px) / 2.2));
+    /* The categories, the phone and its chips fit one screen (owner 12-16: categories above the phone); up to 290px wide */
+    --phone-w: min(290px, calc((100svh - var(--nav-h) - 290px) / 2.2));
     position: relative; display: flex; justify-content: center; padding: 8px 0 28px;
 }
 .phone {
@@ -240,29 +240,51 @@ h1, h2, h3, .lead, .hero-sub, .page-sub { text-wrap: balance; }
 .clip-shot.is-prev { transform: translateX(-7%); }
 .clip-shot.is-active { opacity: 1; transform: none; }
 
+/* Owner 12-16: the four categories on top (black = chosen), that category's clips as chips under
+   the phone. A clip plays once; js/site.js fills its chip with the clip's own time. */
+.clip-cats {
+    display: inline-flex; gap: 4px; padding: 5px; margin-top: clamp(24px, 3vw, 32px);
+    border-radius: 999px; background: var(--bg-2);
+}
+.clip-cat {
+    padding: 10px 22px; border-radius: 999px; white-space: nowrap;
+    font-size: clamp(.95rem, 1.2vw, 1.05rem); font-weight: 700; letter-spacing: -0.01em;
+    color: var(--text-2); transition: background .2s ease, color .2s ease;
+}
+.clip-cat:hover { color: var(--text); }
+.clip-cat.is-active { background: var(--pill-bg); color: var(--pill-fg); }
+.clip-cat-sub { margin-top: 18px; }
 .clip-chips {
-    position: relative; display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none;
-    padding: 12px 50% 28px; margin-top: 4px;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 78%, transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 78%, transparent 100%);
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+    padding: 12px var(--gutter) 28px; margin-top: 4px;
 }
-.clip-chips::-webkit-scrollbar { display: none; }
 .clip-chips .chip {
-    position: relative; isolation: isolate; overflow: hidden; flex-shrink: 0;
-    display: inline-flex; align-items: center; padding: 15px 26px; border-radius: 999px;
-    background: #fff; box-shadow: 0 10px 30px rgba(20, 20, 50, .08), 0 0 0 1px rgba(10, 10, 10, .04);
-    font-size: clamp(1rem, 1.5vw, 1.25rem); font-weight: 750; letter-spacing: -0.01em; white-space: nowrap;
-    color: var(--text-3); transition: color .3s ease, transform .15s ease;
+    position: relative; isolation: isolate; overflow: hidden;
+    display: inline-flex; align-items: center; padding: 12px 22px; border-radius: 999px;
+    background: #fff; box-shadow: 0 10px 30px rgba(20, 20, 50, .08), 0 0 0 1px rgba(10, 10, 10, .06);
+    font-size: clamp(.95rem, 1.3vw, 1.1rem); font-weight: 750; letter-spacing: -0.01em; white-space: nowrap;
+    color: var(--text-3); transition: color .3s ease, box-shadow .3s ease, transform .15s ease;
 }
+.clip-chips .chip[hidden] { display: none; }
 .clip-chips .chip:hover { color: var(--text-2); }
 .clip-chips .chip:active { transform: scale(.97); }
-.clip-chips .chip.is-active { color: var(--text); }
+.clip-chips .chip.is-active { color: var(--text); box-shadow: 0 10px 30px rgba(20, 20, 50, .08), 0 0 0 1.5px var(--text); }
 .chip-fill { position: absolute; inset: 0; z-index: -1; background: rgba(10, 10, 10, .07); transform-origin: left center; transform: scaleX(0); }
-.clip-chips .chip.is-active .chip-fill { animation: chip-fill var(--dur, 5s) linear forwards; }
-@keyframes chip-fill { to { transform: scaleX(1); } }
-.clips.is-paused .chip.is-active .chip-fill { animation-play-state: paused; }
-/* With clips, the fill follows the clip's own time (js/site.js) */
-.clips.has-video .chip.is-active .chip-fill { animation: none; }
+/* Play (reduced motion, before a clip has played) and replay (after it ends), over the phone */
+.clip-replay {
+    position: absolute; left: 50%; top: 50%; z-index: 2; width: 64px; height: 64px; margin: -32px 0 0 -32px;
+    display: grid; place-items: center; border-radius: 50%;
+    background: rgba(255, 255, 255, .94); color: var(--text);
+    box-shadow: 0 10px 30px rgba(20, 20, 50, .2), 0 0 0 1px rgba(10, 10, 10, .06);
+    transition: transform .15s ease;
+}
+.clip-replay[hidden] { display: none; }
+.clip-replay:hover { transform: scale(1.06); }
+.clip-replay:active { transform: scale(.96); }
+.clip-replay svg { width: 28px; height: 28px; }
+.clip-replay .i-play { margin-left: 3px; }
+.clip-replay .i-replay, .clip-replay.is-done .i-play { display: none; }
+.clip-replay.is-done .i-replay { display: block; }
 
 /* ---------- Use-case banners ---------- */
 .uses { padding: clamp(48px, 7vw, 96px) 0 clamp(40px, 6vw, 72px); }
@@ -437,9 +459,13 @@ h1, h2, h3, .lead, .hero-sub, .page-sub { text-wrap: balance; }
     .hero, .page-hero { padding: 2px 8px 0; }
     .hero-card { min-height: 560px; padding-bottom: 72px; }
     .hero .store-btn { padding: 14px 20px; }
-    .clip-stage { --phone-w: min(250px, calc((100svh - var(--nav-h) - 150px) / 2.2)); }
-    .clip-chips .chip { padding: 12px 18px; }
-    .clip-chips { gap: 10px; }
+    .clip-stage { --phone-w: min(250px, calc((100svh - var(--nav-h) - 250px) / 2.2)); }
+    /* Each column as wide as its word ("Memberships" is wider than a quarter at 360px), the
+       spare width shared out; the text shrinks a little on the narrowest phones. */
+    .clip-cats { display: grid; grid-template-columns: repeat(4, auto); width: 100%; }
+    .clip-cat { padding: 9px 3px; font-size: clamp(.74rem, 3.6vw, .86rem); line-height: 1.25; }
+    .clip-chips .chip { padding: 10px 16px; font-size: .92rem; }
+    .clip-chips { gap: 8px; }
     .banner { flex-basis: 78vw; }
     .banner-panel { min-height: 180px; padding: 22px 20px; }
     .page-hero-text { padding: 36px 24px 24px; }
